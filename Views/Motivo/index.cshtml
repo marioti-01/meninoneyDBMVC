@@ -1,0 +1,34 @@
+@model List<meninoNey_mvc.Models.Motivo>
+
+<h1>🇧🇷 Neymar Deve Ir à Copa?</h1>
+
+<a asp-action="Criar">Novo Motivo</a>
+
+<hr>
+
+@foreach (var motivo in Model)
+{
+    <div style="border:1px solid black; padding:15px; margin-bottom:10px;">
+
+        <h2>@motivo.Titulo</h2>
+
+        <p><b>Categoria:</b> @motivo.Categoria</p>
+
+        <p><b>Relevância:</b> @motivo.Relevancia</p>
+
+        <p><b>Data:</b> @motivo.DataRegistro.ToShortDateString()</p>
+
+        <p>
+            <b>Status:</b>
+
+            @(motivo.Favoravel ? "✅ A Favor" : "❌ Contra")
+        </p>
+
+        <p>@motivo.Descricao</p>
+
+        <a asp-action="Deletar" asp-route-id="@motivo.Id">
+            Remover
+        </a>
+
+    </div>
+}

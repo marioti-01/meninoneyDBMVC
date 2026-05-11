@@ -1,0 +1,35 @@
+@model meninoNey_mvc.Models.Motivo
+
+<h1>Cadastrar Motivo</h1>
+
+<form asp-action="Criar" method="post">
+
+    <label>Título</label>
+    <input asp-for="Titulo" />
+    <br><br>
+
+    <label>Categoria</label>
+    <input asp-for="Categoria" />
+    <br><br>
+
+    <label>Relevância</label>
+    <input asp-for="Relevancia" type="number" />
+    <br><br>
+
+    <label>Data</label>
+    <input asp-for="DataRegistro" type="date" />
+    <br><br>
+
+    <label>Favorável?</label>
+    <input asp-for="Favoravel" type="checkbox" />
+    <br><br>
+
+    <label>Descrição</label>
+    <textarea asp-for="Descricao"></textarea>
+    <br><br>
+
+    <button type="submit">
+        Salvar
+    </button>
+
+</form>
