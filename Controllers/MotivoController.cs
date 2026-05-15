@@ -1,14 +1,21 @@
 using Microsoft.AspNetCore.Mvc;
 using meninoNey_mvc.Models;
+using meninoNey_mvc.Repositories;
 
 namespace meninoNey_mvc.Controllers
 {
     public class MotivoController : Controller
     {
-        private static List<Motivo> motivos = new List<Motivo>();
+        private readonly MotivoRepository _repository;
+
+        public MotivoController(MotivoRepository repository)
+        {
+            _repository = repository;
+        }
 
         public IActionResult Index()
         {
+            List<Motivo> motivos = _repository.ObterMotivos();
             return View(motivos);
         }
 
@@ -20,22 +27,13 @@ namespace meninoNey_mvc.Controllers
         [HttpPost]
         public IActionResult Criar(Motivo motivo)
         {
-            motivo.Id = motivos.Count + 1;
-
-            motivos.Add(motivo);
-
+            _repository.Adicionar(motivo);
             return RedirectToAction("Index");
         }
 
         public IActionResult Deletar(int id)
         {
-            var motivo = motivos.FirstOrDefault(x => x.Id == id);
-
-            if (motivo != null)
-            {
-                motivos.Remove(motivo);
-            }
-
+            _repository.Deletar(id);
             return RedirectToAction("Index");
         }
     }
